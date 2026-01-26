@@ -193,7 +193,9 @@ Components, groups and fields are checked for reachability from any of the messa
         <xsl:otherwise>app</xsl:otherwise>
       </xsl:choose>
     </xsl:variable>
-    <xsl:if test="$target = '' or $target = $msgcat">
+    <xsl:if test="$target = '' or
+          ($target='transport' and @category=$sessioncategory)
+           or ($target='app'   and not(@category=$sessioncategory))">
       <message name="{@name}" msgtype="{@msgType}" msgcat="{$msgcat}">
         <xsl:apply-templates/>
       </message>
