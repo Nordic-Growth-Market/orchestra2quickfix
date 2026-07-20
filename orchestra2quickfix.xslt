@@ -144,6 +144,19 @@ Components, groups and fields are checked for reachability from any of the messa
     </xsl:if>
   </xsl:template>
 
+  <!-- groupRef in any context emits component (ref) -->
+  <xsl:template match="fixr:groupRef">
+    <xsl:variable name="id" select="@id"/>
+    <xsl:variable name="name"><xsl:value-of select="//fixr:group[@id=$id]/@name"/></xsl:variable>
+    <xsl:variable name="required">
+      <xsl:choose>
+        <xsl:when test="@presence = 'required'">Y</xsl:when>
+        <xsl:otherwise>N</xsl:otherwise>
+      </xsl:choose>
+    </xsl:variable>
+    <component name="{$name}" required="{$required}"/>
+  </xsl:template>
+
   <!-- repeating group emits component definition, with group for the numInGroup -->
   <xsl:template match="fixr:group[fixr:numInGroup]">
     <xsl:variable name="reachable">
